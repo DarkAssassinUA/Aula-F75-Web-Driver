@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AULA F75 Web Configurator</title>
+    <meta name="description" content="Configure AULA F75 mechanical keyboard mapping and settings using WebHID directly from your browser.">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Connection Status -->
+        <header>
+            <h1>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--accent-cyan); filter: drop-shadow(0 0 4px var(--glow-cyan));">
+                    <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                    <line x1="6" y1="8" x2="6" y2="8"></line>
+                    <line x1="10" y1="8" x2="10" y2="8"></line>
+                    <line x1="14" y1="8" x2="14" y2="8"></line>
+                    <line x1="18" y1="8" x2="18" y2="8"></line>
+                    <line x1="6" y1="12" x2="6" y2="12"></line>
+                    <line x1="10" y1="12" x2="10" y2="12"></line>
+                    <line x1="14" y1="12" x2="14" y2="12"></line>
+                    <line x1="18" y1="12" x2="18" y2="12"></line>
+                    <line x1="7" y1="16" x2="17" y2="16"></line>
+                </svg>
+                AULA F75 Configurator
+                <span class="app-version" style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal; margin-left: 0.5rem; vertical-align: middle; background: rgba(255,255,255,0.05); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">v0.1</span>
+            </h1>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button id="btn-guide" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.25rem; border-color: var(--accent-purple); color: var(--accent-purple);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line><circle cx="12" cy="12" r="10"></circle></svg>
+                    <span id="btn-guide-text">Справка / Sniffing</span>
+                </button>
+                <button id="btn-lang" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.25rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span>EN</span>
+                </button>
+                <div class="status-badge" id="device-status-badge">
+                    <span class="status-indicator disconnected" id="status-indicator"></span>
+                    <span id="status-text">Disconnected</span>
+                </div>
+                <button id="btn-connect" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    Connect Keyboard
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Layout Split -->
+        <main class="main-layout">
+            <!-- Left Side: Interactive 75% Keyboard Visualizer -->
+            <section class="card visualizer-card">
+                <div class="layout-toolbar">
+                    <div class="form-group" style="flex: 1; max-width: 250px;">
+                        <label for="select-profile">Profile / Layout</label>
+                        <select id="select-profile">
+                            <option value="default">Default Profile</option>
+                            <option value="gaming">Gaming Profile</option>
+                            <option value="work">Work Profile</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="flex: 1; max-width: 200px;">
+                        <label for="select-layer">Active Layer</label>
+                        <select id="select-layer">
+                            <option value="0">Layer 0 (Base)</option>
+                            <option value="1">Layer 1 (Fn)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 75% Keyboard Chassis -->
+                <div class="keyboard-scroll-wrapper">
+                    <div class="keyboard-grid-container">
+                        <div class="keyboard-chassis" id="keyboard-chassis">
+                            <!-- Keys will be dynamically rendered by app.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layout-toolbar" style="margin-top: auto; justify-content: flex-end; gap: 0.75rem;">
+                    <button id="btn-read" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Read Layout
+                    </button>
+                    <button id="btn-upload" class="btn btn-success" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Upload to Aula
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side: Sidebar Key Configuration Panel -->
+            <aside class="card">
+                <div class="card-title">
+                    <span>Key Configuration</span>
+                    <span id="active-key-title" style="color: var(--accent-cyan); font-size: 0.95rem;">Select a Key</span>
+                </div>
+
+                <div class="config-options" id="config-panel" style="pointer-events: none; opacity: 0.5;">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="keyboard">Keyboard</div>
+                        <div class="tab" data-tab="media">Media</div>
+                        <div class="tab" data-tab="mouse">Mouse</div>
+                    </div>
+
+                    <!-- Keyboard Macro Mode -->
+                    <div class="tab-content active" id="tab-keyboard">
+                        <div class="form-group">
+                            <label>Keypress / Shortcut</label>
+                            <div class="key-capture-area" id="key-capture-box">
+                                <div class="key-capture-shortcut" id="key-capture-value">Press Key</div>
+                                <div class="key-capture-prompt" id="key-capture-status">Click here and type a key</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-divider"><span>OR CONFIGURE MANUALLY</span></div>
+                        
+                        <div class="form-group">
+                            <label>Modifiers</label>
+                            <div class="modifiers-checkbox-grid">
+                                <label class="checkbox-container"><input type="checkbox" id="chk-ctrl"><span>Ctrl</span></label>
+                                <label class="checkbox-container"><input type="checkbox" id="chk-shift"><span>Shift</span></label>
+                                <label class="checkbox-container"><input type="checkbox" id="chk-alt"><span>Alt</span></label>
+                                <label class="checkbox-container"><input type="checkbox" id="chk-win"><span>Win</span></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="select-keyboard-key">Key / Symbol</label>
+                            <select id="select-keyboard-key">
+                                <option value="0">None</option>
+                                <!-- Populated dynamically by app.js -->
+                            </select>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button id="btn-clear-shortcut" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- Media Key Mode -->
+                    <div class="tab-content" id="tab-media">
+                        <div class="form-group">
+                            <label for="select-media">Select Action</label>
+                            <select id="select-media">
+                                <!-- Populated dynamically by app.js -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Mouse Action Mode -->
+                    <div class="tab-content" id="tab-mouse">
+                        <div class="form-group">
+                            <label for="select-mouse-action">Mouse Action</label>
+                            <select id="select-mouse-action">
+                                <option value="none">None</option>
+                                <option value="left">Left Click</option>
+                                <option value="right">Right Click</option>
+                                <option value="middle">Middle Click</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Hardware Event Logger & Reverse-engineering Assistant -->
+            <section class="card console-card" style="grid-column: 1 / -1;">
+                <div class="card-title">
+                    <span>Sniffing & Diagnostic Packet Log</span>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button id="btn-copy-logs" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: var(--accent-purple);">Copy Logs</button>
+                        <button id="btn-send-raw" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: var(--accent-cyan);">Send Hex Report...</button>
+                    </div>
+                </div>
+                <div class="console-output" id="console-log">
+                    <div class="console-line">
+                        <span class="console-time">[00:00:00]</span>
+                        <span class="console-info">Конфигуратор Aula F75 запущен. Нажмите "Connect Keyboard" для подключения.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Help / Sniffing Guide Modal -->
+    <div class="modal-overlay" id="guide-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="guide-modal-title">Анализ протокола Aula F75</h3>
+                <button class="modal-close" id="guide-modal-close">&times;</button>
+            </div>
+            <div class="modal-body" style="font-size: 0.9rem; line-height: 1.6; gap: 1.2rem;">
+                <p id="guide-desc-1">
+                    Поскольку оригинальный протокол клавиатуры Aula F75 не опубликован разработчиками, мы проектируем этот конфигуратор на основе метода обратной разработки (реверс-инжиниринга).
+                </p>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <h4 style="color: var(--accent-cyan); font-weight: 600;">Как помочь с перехватом пакетов:</h4>
+                    <ol style="margin-left: 1.2rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                        <li>Подключите клавиатуру по проводу или через 2.4G донгл.</li>
+                        <li>Запустите программу **Wireshark** (с установленным **USBPcap**).</li>
+                        <li>Начните запись трафика на USB-порту клавиатуры или свистка.</li>
+                        <li>В официальном софте Aula измените значение любой кнопки (например, `F1` назначьте как `Mute`) и сохраните.</li>
+                        <li>Найдите в Wireshark отправленный пакет (передачу данных по HID) и скопируйте его HEX-значение.</li>
+                        <li>Пришлите лог или введите HEX-команду в поле **"Send Hex Report"** для проверки отклика клавиатуры!</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="guide-modal-ok" style="padding: 0.5rem 1.5rem;">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Raw Hex Report Sender Modal -->
+    <div class="modal-overlay" id="raw-sender-modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Отправка RAW пакета</h3>
+                <button class="modal-close" id="raw-sender-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="raw-report-id">Report ID (Hex / Dec)</label>
+                    <input type="text" id="raw-report-id" value="0" style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.6rem 0.8rem; color: var(--text-color); width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label for="raw-report-payload">Payload (Hex-строка, пробелы игнорируются)</label>
+                    <textarea id="raw-report-payload" rows="3" placeholder="e.g. 03 01 02 00 00..." style="background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.6rem 0.8rem; color: var(--text-color); font-family: var(--font-mono); width: 100%; resize: vertical;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="raw-sender-cancel">Отмена</button>
+                <button class="btn btn-success" id="raw-sender-send">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="keycodes.js" charset="utf-8"></script>
+    <script src="app.js" charset="utf-8"></script>
+</body>
+</html>
