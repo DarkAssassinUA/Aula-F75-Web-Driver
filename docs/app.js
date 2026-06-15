@@ -116,7 +116,9 @@ const KEYBOARD_LAYOUT = [
 
 // Target Device Filtering (Aula F75 and typical Sino Wealth chips VIDs/PIDs)
 const AULA_FILTERS = [
-    { vendorId: 0x258a, productId: 0x0090 }, // Example Sino Wealth Keyboard
+    { vendorId: 0x258a, productId: 0x010c }, // AULA F75 Wired
+    { vendorId: 0x3554, productId: 0xfa09 }, // AULA F75 Wireless (2.4G/Bluetooth)
+    { vendorId: 0x258a, productId: 0x0090 },
     { vendorId: 0x258a, productId: 0x0049 },
     { vendorId: 0x0c45, productId: 0x766b }  // Sonix chips
 ];
