@@ -281,6 +281,7 @@ select:focus, input:focus, textarea:focus {
 
 /* Base keycap styling */
 .keycap {
+    width: 42px;
     height: 42px;
     background: linear-gradient(135deg, #252b36, #1c202a);
     border: 1px solid rgba(255,255,255,0.08);
