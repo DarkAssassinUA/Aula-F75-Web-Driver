@@ -6,6 +6,34 @@
     <title>AULA F75 Web Configurator</title>
     <meta name="description" content="Configure AULA F75 mechanical keyboard mapping and settings using WebHID directly from your browser.">
     <link rel="stylesheet" href="index.css">
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            const logContainer = document.getElementById('console-log');
+            if (logContainer) {
+                const line = document.createElement('div');
+                line.className = 'console-line';
+                const time = `<span class="console-time">[${new Date().toTimeString().split(' ')[0]}]</span>`;
+                const errSpan = `<span class="console-error" style="color: #ff3366;">Error: ${message} (${source ? source.split('/').pop() : 'inline'}:${lineno})</span>`;
+                line.innerHTML = time + errSpan;
+                logContainer.appendChild(line);
+                logContainer.scrollTop = logContainer.scrollHeight;
+            }
+            return false;
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+            const logContainer = document.getElementById('console-log');
+            const message = event.reason ? (event.reason.message || event.reason) : 'Promise rejection';
+            if (logContainer) {
+                const line = document.createElement('div');
+                line.className = 'console-line';
+                const time = `<span class="console-time">[${new Date().toTimeString().split(' ')[0]}]</span>`;
+                const errSpan = `<span class="console-error" style="color: #ff3366;">Promise Error: ${message}</span>`;
+                line.innerHTML = time + errSpan;
+                logContainer.appendChild(line);
+                logContainer.scrollTop = logContainer.scrollHeight;
+            }
+        });
+    </script>
 </head>
 <body>
     <div class="app-container">
@@ -93,12 +121,18 @@
 
             <!-- Right Side: Sidebar Key Configuration Panel -->
             <aside class="card">
-                <div class="card-title">
-                    <span>Key Configuration</span>
-                    <span id="active-key-title" style="color: var(--accent-cyan); font-size: 0.95rem;">Select a Key</span>
+                <div class="card-title" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <span id="sidebar-title">Backlight Settings</span>
+                        <div id="active-key-title" style="color: var(--accent-cyan); font-size: 0.95rem; margin-top: 0.25rem;">Select a Key to Remap</div>
+                    </div>
+                    <button id="btn-back-to-backlight" class="btn btn-secondary" style="display: none; padding: 0.3rem 0.6rem; font-size: 0.75rem; border-color: var(--accent-cyan); border-radius: 4px; color: var(--accent-cyan);">
+                        Backlight Settings
+                    </button>
                 </div>
 
-                <div class="config-options" id="config-panel" style="pointer-events: none; opacity: 0.5;">
+                <!-- Key Configuration Options (hidden on start) -->
+                <div class="config-options" id="config-panel" style="display: none;">
                     <div class="tabs">
                         <div class="tab active" data-tab="keyboard">Keyboard</div>
                         <div class="tab" data-tab="media">Media</div>
@@ -161,6 +195,46 @@
                                 <option value="middle">Middle Click</option>
                             </select>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Backlight Settings Options (visible on start) -->
+                <div class="config-options" id="backlight-panel" style="display: block;">
+                    <div class="form-group">
+                        <label id="lbl-backlight-effect">Backlight Effect</label>
+                        <select id="select-backlight-effect">
+                            <!-- Populated in app.js -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lbl-backlight-brightness">Brightness</label>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="range" id="range-backlight-brightness" min="0" max="9" value="9" style="flex: 1; cursor: pointer;">
+                            <span id="val-backlight-brightness" style="width: 1.5rem; text-align: right; color: var(--accent-cyan); font-weight: bold;">9</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lbl-backlight-speed">Speed</label>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <input type="range" id="range-backlight-speed" min="0" max="4" value="4" style="flex: 1; cursor: pointer;">
+                            <span id="val-backlight-speed" style="width: 1.5rem; text-align: right; color: var(--accent-cyan); font-weight: bold;">4</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lbl-backlight-color">Color</label>
+                        <select id="select-backlight-color">
+                            <!-- Populated in app.js -->
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <button id="btn-apply-backlight" class="btn btn-success" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 0.5rem;" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            Apply Backlight
+                        </button>
                     </div>
                 </div>
             </aside>

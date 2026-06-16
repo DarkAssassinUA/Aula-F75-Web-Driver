@@ -34,8 +34,10 @@ const KEYCODES = {
     0x5E: 'Keypad 6', 0x5F: 'Keypad 7', 0x60: 'Keypad 8', 0x61: 'Keypad 9', 0x62: 'Keypad 0',
     0x63: 'Keypad .',
     0x68: 'F13', 0x69: 'F14', 0x6A: 'F15', 0x6B: 'F16', 0x6C: 'F17', 0x6D: 'F18', 0x6E: 'F19',
-    0x6F: 'F20', 0x70: 'F21', 0x71: 'F22', 0x72: 'F23', 0x73: 'F24'
-];
+    0x6F: 'F20', 0x70: 'F21', 0x71: 'F22', 0x72: 'F23', 0x73: 'F24',
+    0xE0: 'Left Ctrl', 0xE1: 'Left Shift', 0xE2: 'Left Alt', 0xE3: 'Left Win',
+    0xE4: 'Right Ctrl', 0xE5: 'Right Shift', 0xE6: 'Right Alt', 0xE7: 'Right Win'
+};
 
 // Map browser event.code to USB HID keycodes
 const BROWSER_CODE_MAP = {
@@ -61,7 +63,11 @@ const BROWSER_CODE_MAP = {
     'Numpad6': 0x5E, 'Numpad7': 0x5F, 'Numpad8': 0x60, 'Numpad9': 0x61, 'Numpad0': 0x62,
     'NumpadDecimal': 0x63,
     'F13': 0x68, 'F14': 0x69, 'F15': 0x6A, 'F16': 0x6B, 'F17': 0x6C, 'F18': 0x6D, 'F19': 0x6E,
-    'F20': 0x6F, 'F21': 0x70, 'F22': 0x71, 'F23': 0x72, 'F24': 0x73
+    'F20': 0x6F, 'F21': 0x70, 'F22': 0x71, 'F23': 0x72, 'F24': 0x73,
+    
+    // Modifier keys mapping
+    'ControlLeft': 0xE0, 'ShiftLeft': 0xE1, 'AltLeft': 0xE2, 'MetaLeft': 0xE3,
+    'ControlRight': 0xE4, 'ShiftRight': 0xE5, 'AltRight': 0xE6, 'MetaRight': 0xE7
 };
 
 const MEDIA_KEYS = [

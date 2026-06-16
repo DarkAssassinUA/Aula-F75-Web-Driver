@@ -1,5 +1,4 @@
 /* Cyberpunk / Glassmorphic CSS Design System for AULA F75 */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
 
 :root {
     --bg-color: #0b0c10;
@@ -226,6 +225,11 @@ select {
     padding-right: 2rem;
 }
 
+select option {
+    background: #121216;
+    color: var(--text-color);
+}
+
 select:focus, input:focus, textarea:focus {
     border-color: var(--accent-cyan);
 }
@@ -243,7 +247,13 @@ select:focus, input:focus, textarea:focus {
     overflow-x: auto;
     padding: 1rem 0;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+}
+
+@media (min-width: 840px) {
+    .keyboard-scroll-wrapper {
+        justify-content: center;
+    }
 }
 
 .keyboard-grid-container {
@@ -263,7 +273,7 @@ select:focus, input:focus, textarea:focus {
     gap: 6px;
     transform: rotateX(8deg);
     transition: all 0.3s ease;
-    width: 820px; /* Exact fitting for 75% width */
+    width: 802px; /* Exact fitting for 75% width (762px keys + 32px padding + 8px borders) */
 }
 
 .keyboard-chassis:hover {
@@ -324,13 +334,13 @@ select:focus, input:focus, textarea:focus {
 }
 
 /* Specific key sizes (1u is default) */
-.keycap.w-1-25 { width: 52px; }
-.keycap.w-1-5  { width: 63px; }
-.keycap.w-1-75 { width: 73px; }
-.keycap.w-2    { width: 84px; }
-.keycap.w-2-25 { width: 94px; }
-.keycap.w-2-75 { width: 115px; }
-.keycap.w-6-25 { width: 262px; }
+.keycap.w-1-25 { width: 54px; }
+.keycap.w-1-5  { width: 66px; }
+.keycap.w-1-75 { width: 78px; }
+.keycap.w-2    { width: 90px; }
+.keycap.w-2-25 { width: 102px; }
+.keycap.w-2-75 { width: 126px; }
+.keycap.w-6-25 { width: 294px; }
 
 /* Non-standard spacer element */
 .keycap-spacer {
@@ -596,3 +606,123 @@ select:focus, input:focus, textarea:focus {
     50% { transform: scale(1.2); opacity: 0.8; }
     100% { transform: scale(1); opacity: 1; }
 }
+
+/* Rotary Knob alignment container */
+.knob-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 42px;
+}
+.knob-container.w-2 {
+    width: 90px;
+}
+
+/* Light indicator strip style */
+.keycap-spacer.light-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.light-strip-inner {
+    width: 4px;
+    height: 32px;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--glow-cyan);
+    border-radius: 2px;
+    animation: glow-pulse 2s infinite alternate;
+}
+@keyframes glow-pulse {
+    0% {
+        box-shadow: 0 0 4px var(--glow-cyan);
+        background: #00b8ff;
+    }
+    100% {
+        box-shadow: 0 0 14px var(--accent-cyan);
+        background: #00f0ff;
+    }
+}
+
+/* Cyberpunk Yellow Keycap Accent */
+.keycap.accent-yellow {
+    background: linear-gradient(135deg, #f0c243, #d49a15);
+    color: #0c0d12 !important;
+    border-color: rgba(240, 194, 67, 0.4);
+    box-shadow: 
+        0 3px 0 #8b6200,
+        0 4px 6px rgba(0,0,0,0.4);
+}
+.keycap.accent-yellow:hover {
+    border-color: #ffffff;
+    box-shadow: 
+        0 0 15px rgba(240, 194, 67, 0.6),
+        0 3px 0 #8b6200;
+    color: #000000 !important;
+}
+.keycap.accent-yellow.active {
+    border-color: #ffffff;
+    box-shadow: 
+        0 0 20px rgba(240, 194, 67, 0.8),
+        inset 0 0 8px rgba(255, 255, 255, 0.6);
+}
+.keycap.accent-yellow:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 1px 0 #8b6200,
+        0 2px 3px rgba(0,0,0,0.3);
+}
+
+/* Custom mapped key style */
+.keycap.custom-mapped {
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 
+        0 0 10px rgba(0, 240, 255, 0.25),
+        inset 0 0 5px rgba(0, 240, 255, 0.15) !important;
+}
+
+/* Range slider styling */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    outline: none;
+    border: none;
+    padding: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--glow-cyan);
+    transition: background 0.15s, transform 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    background: #00f0ff;
+    transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--glow-cyan);
+    transition: background 0.15s, transform 0.15s;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    background: #00f0ff;
+    transform: scale(1.15);
+}
+

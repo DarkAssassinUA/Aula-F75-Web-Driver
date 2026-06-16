@@ -17,11 +17,14 @@ class MyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Expires', '0')
         super().end_headers()
 
+class ThreadingHTTPServer(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+
 if __name__ == "__main__":
     print(f"Starting server at http://localhost:{PORT}")
     print(f"Serving files from: {DIRECTORY}")
     handler = MyHTTPRequestHandler
-    with socketserver.TCPServer(("", PORT), handler) as httpd:
+    with ThreadingHTTPServer(("", PORT), handler) as httpd:
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
